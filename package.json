@@ -1,0 +1,79 @@
+{
+  "name": "ecommerce-dbms",
+  "version": "1.0.0",
+  "description": "E-Commerce Database Management & Analytics (Electron + React + bundled PostgreSQL)",
+  "main": "electron/main.js",
+  "scripts": {
+    "setup:pg": "node scripts/fetch-postgres.js",
+    "dev": "node scripts/fetch-postgres.js && node scripts/fetch-spark.js && concurrently \"vite\" \"wait-on tcp:5173 && electron . --dev\"",
+    "build": "vite build",
+    "start": "node scripts/fetch-postgres.js && node scripts/fetch-spark.js && vite build && electron .",
+    "dist": "node scripts/fetch-postgres.js && node scripts/fetch-spark.js && vite build && electron-builder --win",
+    "pack": "node scripts/fetch-postgres.js && node scripts/fetch-spark.js && vite build && electron-builder --win --x64 --dir -c.electronDist=node_modules/electron/dist -c.win.signAndEditExecutable=false"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.5",
+    "lucide-react": "^0.383.0",
+    "papaparse": "^5.4.1",
+    "pg": "^8.12.0"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.3",
+    "@types/react-dom": "^18.3.0",
+    "@vitejs/plugin-react": "^4.3.1",
+    "autoprefixer": "^10.4.19",
+    "concurrently": "^8.2.2",
+    "electron": "^31.0.0",
+    "postcss": "^8.4.39",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "recharts": "^2.12.7",
+    "tailwindcss": "^3.4.6",
+    "typescript": "^5.5.3",
+    "vite": "^5.3.3",
+    "wait-on": "^7.2.0",
+    "electron-builder": "^24.13.3"
+  },
+  "build": {
+    "appId": "com.ecommerce.dbms",
+    "productName": "E-Commerce DBMS",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "electron/**",
+      "server/**",
+      "migrations/**",
+      "spark/**",
+      "dist/**",
+      "package.json"
+    ],
+    "asarUnpack": [
+      "spark/**"
+    ],
+    "extraResources": [
+      {
+        "from": "vendor/pgsql",
+        "to": "pgsql"
+      },
+      {
+        "from": "vendor/python",
+        "to": "python"
+      },
+      {
+        "from": "vendor/jre",
+        "to": "jre"
+      }
+    ],
+    "win": {
+      "target": [
+        "nsis",
+        "portable"
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true
+    }
+  }
+}
